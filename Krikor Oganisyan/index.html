@@ -1,0 +1,166 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Krikor Oganisyan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;400;500&display=swap">
+<style>
+/* Layout: слева картина на весь экран, справа уходит в темноту под список треков */
+:root{--bg:#101012;--fg:#ece7e1;--muted:#aaa39d;--rule:#38363a;--accent:#e49a72;--display:Marcellus,Georgia,serif;--body:Manrope,system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 15px/1.6 var(--body)}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.art{position:fixed;inset:0 40% 0 0;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;background-size:cover;background-position:center}
+.scene.on{opacity:1}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,var(--bg)),linear-gradient(0deg,rgba(16,16,18,.85),transparent 25%)}
+.wrap{position:relative;min-height:100vh;display:flex;flex-direction:column;padding-block:28px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font:400 22px var(--display);letter-spacing:.55em;text-transform:uppercase;text-decoration:none}
+nav{display:flex;gap:28px}
+nav a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding-block:6px;border-bottom:1px solid transparent}
+nav a[aria-current]{color:var(--fg);border-color:var(--fg)}
+main{flex:1;margin-left:54%;display:flex;flex-direction:column;justify-content:center;padding-block:32px;min-width:0}
+ol{list-style:none;margin:0;padding:0}
+.track{display:grid;grid-template-columns:48px minmax(0,1fr) auto 40px;column-gap:18px;align-items:center;padding-block:14px}
+.num{font:400 28px var(--display);color:var(--muted);grid-row:span 2}
+.title{font:400 18px var(--display);letter-spacing:.18em;text-transform:uppercase;margin:0}
+.tags,.time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.play{width:40px;height:40px;border:1px solid var(--rule);border-radius:50%;font-size:12px}
+.track.active .title,.track.active .num{color:var(--accent)}
+.bar{grid-column:2/-1;width:100%;height:18px;margin-top:6px;accent-color:var(--accent);cursor:pointer}
+.status{min-height:1.6em;font-size:13px;color:var(--accent);margin:8px 0 0}
+.panel h2{font:400 24px var(--display);letter-spacing:.14em;text-transform:uppercase}
+.panel p{max-width:55ch}
+footer{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+footer nav{gap:18px}
+@media (max-width:860px){
+ .art{position:relative;inset:auto;height:42vh}
+ .art::after{background:linear-gradient(0deg,var(--bg),transparent 45%)}
+ .wrap{min-height:0;padding-block:12px 28px}
+ main{margin-left:0;padding-block:20px}
+ header .logo{font-size:18px}
+ .track{grid-template-columns:32px minmax(0,1fr) auto 40px;column-gap:12px}
+ .num{font-size:20px}.title{font-size:15px;letter-spacing:.12em}
+}
+@media (prefers-reduced-motion:reduce){.scene{transition:none}}
+.vol{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.vol input{width:160px;accent-color:var(--accent);cursor:pointer}
+@media (max-width:860px){header .logo{font-size:16px;letter-spacing:.3em}}
+</style>
+
+<div class="art" id="art" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#music">Krikor Oganisyan</a>
+  <nav aria-label="Разделы"><a href="#music">Music</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section id="v-music"><ol id="list"></ol><p class="status" id="status" role="status"></p><label class="vol">Volume <input id="vol" type="range" min="0" max="100" value="80"></label></section>
+  <section class="panel" id="v-about" hidden>
+    <h2>About</h2>
+    <p>I write music for feature films, short films, commercials, documentaries and games. Love cats, dumplings and the beauty of this world.</p>
+    <p>Graduated with honors from MFS (Moscow Film Music). Scored award-winning works at various competitions and festivals.</p>
+    <p>Collaborated with Golden Apple, Universal University, Malay and Shpizer Show and others.</p>
+    <p>Everything from minimalism to a full symphony orchestra.</p>
+  </section>
+  <section class="panel" id="v-contact" hidden>
+    <h2>Contact</h2>
+    <p>E-mail: <a href="mailto:mr.crock@mail.ru">mr.crock@mail.ru</a></p>
+    <p>Telegram: <a href="https://t.me/sellwout_spate" target="_blank" rel="noopener">@sellwout_spate</a></p>
+  </section>
+</main>
+<footer>
+  <span>Composer for Film &amp; Media</span>
+  <nav aria-label="Контакты"><a href="https://t.me/sellwout_spate" target="_blank" rel="noopener">Telegram</a><a href="mailto:mr.crock@mail.ru">E-mail</a></nav>
+</footer>
+</div>
+
+<script>
+// ===== МЕНЯТЬ ЗДЕСЬ =====
+// audio: путь к mp3, например "audio/firebird.mp3"
+// image: путь к картинке, например "img/firebird.jpg" (пока пусто, рисуется градиент из colors)
+const TRACKS = [
+ {title:"The Firebird",          tags:"Symphony Orchestra · Feature Film Score", audio:"audio/firebird.mp3", image:"img/firebird.jpg", colors:["#3d4152","#d9825c","#1b1418"]},
+ {title:"We Were",              tags:"Piano · Minimalism · Drama", audio:"audio/we-were.mp3", image:"img/we-were.jpg", colors:["#5a4568","#e07f6a","#1a1420"]},
+ {title:"Snow on the Peaks",       tags:"Anime · Character Theme · Original Concept", audio:"audio/snow-on-the-peaks.mp3", image:"img/snow-on-the-peaks.jpg", colors:["#4a525a","#8d969a","#15191c"]},
+ {title:"The Last Hero",          tags:"Fantasy · Strings, Synth, Piano, Guitar · Hero Theme", audio:"audio/the-last-hero.mp3", image:"img/the-last-hero.jpg", colors:["#0f1a24","#2c5560","#07090c"]},
+ {title:"Eagles",              tags:"Documentary · Orchestral · Percussion", audio:"audio/eagles.mp3", image:"img/eagles.jpg", colors:["#7f8fb0","#e8c48a","#1c1a20"]},
+ {title:"Impulse",              tags:"Commercial · Synth · Strings", audio:"audio/impulse.mp3", image:"img/universal-university.jpg", colors:["#2a323a","#8a98a4","#0b0d10"]},
+ {title:"Ashes Orbit",   tags:"Science Fiction · Synth", audio:"audio/space.mp3", image:"img/space.jpg", colors:["#1b1b3a","#c9824f","#07070f"]},
+ {title:"Viking Evening", tags:"Scandinavian · Guitar, Choir · Fun", audio:"audio/dorian-fast.mp3", image:"img/viking-evening.jpg", colors:["#3a2a22","#e0a050","#140d0a"]}
+];
+// ========================
+
+const $ = id => document.getElementById(id);
+const audio = new Audio();
+let current = -1;
+audio.volume = $("vol").value/100;
+$("vol").oninput = e => audio.volume = e.target.value/100;
+const fmt = s => isFinite(s) ? Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0") : "–:––";
+
+TRACKS.forEach((t,i) => {
+  const scene = document.createElement("div");
+  scene.className = "scene" + (i ? "" : " on");
+  const [a,b,c] = t.colors;
+  scene.style.backgroundImage = t.image ? `url("${t.image}")`
+    : `radial-gradient(60% 18% at 45% 68%,${b},transparent),linear-gradient(180deg,${a} 0%,${b} 70%,${c} 76%,${c} 100%)`;
+  $("art").append(scene);
+
+  const li = document.createElement("li");
+  li.className = "track";
+  li.innerHTML = `<span class="num">${String(i+1).padStart(2,"0")}</span>
+    <h3 class="title">${t.title}</h3><span class="time">–:––</span>
+    <button class="play" aria-label="Играть ${t.title}">▶</button>
+    <span class="tags" style="grid-column:2/-1">${t.tags}</span>
+    <input class="bar" id="bar${i}" type="range" min="0" max="1000" value="0" aria-label="Позиция: ${t.title}" hidden>`;
+  li.querySelector(".play").onclick = () => toggle(i);
+  li.querySelector(".bar").oninput = e => { if (audio.duration) audio.currentTime = e.target.value/1000*audio.duration; };
+  $("list").append(li);
+
+  if (t.audio) { const m = new Audio(); m.preload = "metadata"; m.src = t.audio;
+    m.onloadedmetadata = () => li.querySelector(".time").textContent = fmt(m.duration); }
+});
+
+const aboutScene = document.createElement("div");
+aboutScene.className = "scene";
+aboutScene.style.backgroundImage = 'linear-gradient(90deg,transparent 40%,#101012 90%),linear-gradient(180deg,rgba(16,16,18,.75),transparent 22%),url("img/about.jpg")';
+aboutScene.style.backgroundPosition = "0 0,0 0,32% center";
+$("art").append(aboutScene);
+const rows = [...document.querySelectorAll(".track")];
+function paint(){
+  rows.forEach((r,i) => {
+    const on = i === current;
+    r.classList.toggle("active", on);
+    r.querySelector(".play").textContent = on && !audio.paused ? "❚❚" : "▶";
+    r.querySelector(".bar").hidden = !(on && TRACKS[i].audio);
+  });
+}
+function toggle(i){
+  const t = TRACKS[i];
+  $("status").textContent = "";
+  if (i !== current){
+    current = i;
+    document.querySelectorAll(".scene").forEach((s,n) => s.classList.toggle("on", n === i));
+    audio.pause();
+    if (t.audio) audio.src = t.audio; else audio.removeAttribute("src");
+  } else if (!audio.paused){ audio.pause(); return paint(); }
+  if (t.audio) audio.play().catch(() => $("status").textContent = "Не получилось включить. Проверь путь к файлу.");
+  else $("status").textContent = "Аудио для этого трека пока не добавлено.";
+  paint();
+}
+audio.onplay = audio.onpause = paint;
+audio.ontimeupdate = () => { if (current >= 0 && audio.duration) $("bar"+current).value = audio.currentTime/audio.duration*1000; };
+audio.onended = () => { if (current+1 < TRACKS.length) toggle(current+1); else paint(); };
+
+function route(){
+  const v = ["about","contact"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "music";
+  ["music","about","contact"].forEach(n => $("v-"+n).hidden = n !== v);
+  const sc = document.querySelectorAll(".scene"), idx = current >= 0 ? current : 0;
+  sc.forEach((s,n) => s.classList.toggle("on", v === "about" ? n === sc.length-1 : n === idx));
+  document.querySelectorAll("header nav a").forEach(a => a.hash === "#"+v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+}
+addEventListener("hashchange", route); route();
+</script>
+
+</body></html>
